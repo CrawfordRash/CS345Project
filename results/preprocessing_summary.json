@@ -1,0 +1,203 @@
+{
+  "seed": 42,
+  "sample_size": 50000,
+  "test_size": 0.2,
+  "steps": {
+    "raw_rows": 494121,
+    "removed_neutral": 36949,
+    "original_non_neutral": {
+      "total": 457172,
+      "negative": 98459,
+      "positive": 358713,
+      "negative_pct": 21.5365,
+      "positive_pct": 78.4635
+    },
+    "removed_missing_or_blank_text": 240,
+    "duplicates": {
+      "duplicate_groups": 4110,
+      "duplicate_surplus_rows_all_groups": 4818,
+      "groups_same_label_different_rating": 0,
+      "groups_same_label": 4110,
+      "conflicting_label_groups": 0,
+      "rows_in_conflicting_label_groups": 0,
+      "surplus_rows_removed_same_label_groups": 4818
+    },
+    "removed_duplicates_total": 4818,
+    "cleaning": {
+      "empty_cleaned_body": 8,
+      "empty_cleaned_combined": 0
+    },
+    "removed_empty_cleaned_body": 8,
+    "eligible": {
+      "total": 452106,
+      "negative": 97338,
+      "positive": 354768,
+      "negative_pct": 21.5299,
+      "positive_pct": 78.4701
+    },
+    "sample": {
+      "total": 50000,
+      "negative": 10765,
+      "positive": 39235,
+      "negative_pct": 21.53,
+      "positive_pct": 78.47
+    },
+    "train": {
+      "total": 40000,
+      "negative": 8612,
+      "positive": 31388,
+      "negative_pct": 21.53,
+      "positive_pct": 78.47
+    },
+    "test": {
+      "total": 10000,
+      "negative": 2153,
+      "positive": 7847,
+      "negative_pct": 21.53,
+      "positive_pct": 78.47
+    }
+  },
+  "class_distributions": {
+    "original_non_neutral": {
+      "total": 457172,
+      "negative": 98459,
+      "positive": 358713,
+      "negative_pct": 21.5365,
+      "positive_pct": 78.4635
+    },
+    "eligible": {
+      "total": 452106,
+      "negative": 97338,
+      "positive": 354768,
+      "negative_pct": 21.5299,
+      "positive_pct": 78.4701
+    },
+    "sample": {
+      "total": 50000,
+      "negative": 10765,
+      "positive": 39235,
+      "negative_pct": 21.53,
+      "positive_pct": 78.47
+    },
+    "train": {
+      "total": 40000,
+      "negative": 8612,
+      "positive": 31388,
+      "negative_pct": 21.53,
+      "positive_pct": 78.47
+    },
+    "test": {
+      "total": 10000,
+      "negative": 2153,
+      "positive": 7847,
+      "negative_pct": 21.53,
+      "positive_pct": 78.47
+    }
+  },
+  "eligible_vs_sample_proportion_difference": {
+    "eligible_positive_pct": 78.4701,
+    "sample_positive_pct": 78.47,
+    "difference_sample_minus_eligible_positive_pct_points": -0.0001
+  },
+  "identical_text_leakage": {
+    "test_rows": 10000,
+    "test_rows_with_text_in_train": 312,
+    "test_rows_with_text_in_train_pct": 3.12,
+    "affected_rows_ge_5_words": 27,
+    "affected_rows_ge_10_words": 1,
+    "affected_rows_with_different_label_match_in_train": 2,
+    "affected_rows_with_any_same_user_match": 1,
+    "affected_rows_with_only_different_user_matches": 311,
+    "affected_rows_with_any_same_parent_asin_match": 6,
+    "affected_rows_with_only_different_parent_asin_matches": 306,
+    "match_pairs_same_user": 1,
+    "match_pairs_different_user": 4507,
+    "match_pairs_same_parent_asin": 7,
+    "match_pairs_different_parent_asin": 4501,
+    "top10_cross_split_repeated_texts": [
+      {
+        "text": "five stars good",
+        "train_count": 67,
+        "test_count": 12,
+        "total": 79
+      },
+      {
+        "text": "five stars great",
+        "train_count": 58,
+        "test_count": 12,
+        "total": 70
+      },
+      {
+        "text": "good good",
+        "train_count": 40,
+        "test_count": 8,
+        "total": 48
+      },
+      {
+        "text": "five stars great product",
+        "train_count": 33,
+        "test_count": 10,
+        "total": 43
+      },
+      {
+        "text": "five stars works great",
+        "train_count": 31,
+        "test_count": 6,
+        "total": 37
+      },
+      {
+        "text": "five stars perfect",
+        "train_count": 28,
+        "test_count": 7,
+        "total": 35
+      },
+      {
+        "text": "great great",
+        "train_count": 23,
+        "test_count": 8,
+        "total": 31
+      },
+      {
+        "text": "five stars love it",
+        "train_count": 24,
+        "test_count": 6,
+        "total": 30
+      },
+      {
+        "text": "five stars works great!",
+        "train_count": 20,
+        "test_count": 6,
+        "total": 26
+      },
+      {
+        "text": "five stars excellent",
+        "train_count": 17,
+        "test_count": 8,
+        "total": 25
+      }
+    ],
+    "examples_ge_10_words": [
+      {
+        "text": "amazing product! i have been using this product for about 6 months now and it is amazing. i also was able to find a way to get this and any other youngevity product for free or very close to it and th",
+        "test_source_row": 444214,
+        "train_source_rows": [
+          444212
+        ],
+        "test_label": 1,
+        "train_labels": [
+          1
+        ],
+        "same_user": true,
+        "same_product": false
+      }
+    ],
+    "eligible_distinct_cleaned_texts_occurring_more_than_once": 3153,
+    "eligible_rows_sharing_cleaned_text_with_another_row": 21945
+  },
+  "output_file_sizes_bytes": {
+    "train.csv": 8670230,
+    "test.csv": 2149009,
+    "split_metadata.csv": 11216318
+  },
+  "runtime_seconds": 15.83
+}

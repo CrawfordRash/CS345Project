@@ -1,0 +1,121 @@
+{
+  "fingerprint": {
+    "official_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Health_and_Personal_Care.jsonl.gz",
+    "filename": "Health_and_Personal_Care.jsonl.gz",
+    "file_size_bytes": 69510493,
+    "sha256": "e2aa4fb0231318feb64e75dab905463414f14b7b4f3c547881782c000e36612c",
+    "total_reviews": 494121,
+    "unparseable_lines": 0,
+    "columns": [
+      "asin",
+      "helpful_vote",
+      "images",
+      "parent_asin",
+      "rating",
+      "text",
+      "timestamp",
+      "title",
+      "user_id",
+      "verified_purchase"
+    ],
+    "required_columns": [
+      "rating",
+      "title",
+      "text",
+      "images",
+      "asin",
+      "parent_asin",
+      "user_id",
+      "timestamp",
+      "helpful_vote",
+      "verified_purchase"
+    ],
+    "required_columns_missing_counts": {},
+    "required_columns_valid": true
+  },
+  "counts": {
+    "rating_distribution": {
+      "1.0": 69564,
+      "2.0": 28895,
+      "3.0": 36949,
+      "4.0": 57000,
+      "5.0": 301713
+    },
+    "missing_titles_none_or_absent": 0,
+    "empty_or_whitespace_titles": 0,
+    "missing_text_none_or_absent": 0,
+    "empty_or_whitespace_text": 249,
+    "positive_4_5": 358713,
+    "negative_1_2": 98459,
+    "neutral_3": 36949,
+    "original_non_neutral": {
+      "total": 457172,
+      "negative": 98459,
+      "positive": 358713,
+      "negative_pct": 21.5365,
+      "positive_pct": 78.4635
+    }
+  },
+  "duplicates": {
+    "fully_identical_rows": {
+      "groups": 4381,
+      "surplus_rows": 5130
+    },
+    "exact_duplicate_reviews_key_user_asin_timestamp_title_text": {
+      "groups": 4382,
+      "surplus_rows": 5131,
+      "groups_with_conflicting_ratings": 0,
+      "groups_with_conflicting_sentiment_labels": 0
+    },
+    "looser_key_user_asin_text_ignoring_timestamp_info_only": {
+      "groups": 4382,
+      "surplus_rows": 5131
+    },
+    "identical_raw_text": {
+      "distinct_texts_occurring_more_than_once": 8934,
+      "rows_sharing_text_with_another_row": 48019
+    },
+    "top10_repeated_texts": [
+      {
+        "text": "Good",
+        "count": 1033
+      },
+      {
+        "text": "Great product",
+        "count": 934
+      },
+      {
+        "text": "Great",
+        "count": 889
+      },
+      {
+        "text": "Works great",
+        "count": 632
+      },
+      {
+        "text": "Love it",
+        "count": 625
+      },
+      {
+        "text": "good",
+        "count": 523
+      },
+      {
+        "text": "Good product",
+        "count": 468
+      },
+      {
+        "text": "Excellent",
+        "count": 403
+      },
+      {
+        "text": "Perfect",
+        "count": 396
+      },
+      {
+        "text": "great",
+        "count": 392
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "code": {
+    "note": "Hash is of the file bytes; git line-ending conversion can change it.",
+    "src/preprocess.py_sha256": "073cd262959e706328d100675ea5c99892a1391ed54774fffeadacc4c9579943"
+  },
+  "dataset": {
+    "filename": "Health_and_Personal_Care.jsonl.gz",
+    "sha256": "e2aa4fb0231318feb64e75dab905463414f14b7b4f3c547881782c000e36612c",
+    "size_bytes": 69510493,
+    "source_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Health_and_Personal_Care.jsonl.gz"
+  },
+  "output_sha256": {
+    "split_metadata.csv": "3db5a1a2b6222e0f7b441baa7d4070cb8efdb8ce6d8f29d3dc66d19dbe2cf8db",
+    "test.csv": "92f6536109e4466fa09393f6d5b3ed3ce40947ea8e4884aa13e0a04b4887b234",
+    "train.csv": "44592aac19b536b9e3dbad32a1f54b223363b608a4afd50dbcab7245ae4620a9"
+  },
+  "sampling": {
+    "methodology": "Drop rating 3, blank text, exact duplicate reviews (conflicting-label groups removed entirely, same-label groups keep lowest source_row), and rows with empty cleaned body. Eligible rows sorted by source_row; stratified (by label) sample of 50,000 via train_test_split(train_size=50000, random_state=42); stratified 80/20 train/test split of the sample (random_state=42). No class balancing.",
+    "random_seed": 42
+  },
+  "sizes": {
+    "eligible": 452106,
+    "sample": 50000,
+    "test": 10000,
+    "test_class_counts": {
+      "negative": 2153,
+      "positive": 7847
+    },
+    "train": 40000,
+    "train_class_counts": {
+      "negative": 8612,
+      "positive": 31388
+    }
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "python": "3.11.5",
+    "scikit-learn": "1.9.1"
+  }
+}

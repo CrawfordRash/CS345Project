@@ -1,0 +1,57 @@
+{
+  "accuracy": 0.9508,
+  "per_class": {
+    "0_negative": {
+      "precision": 0.8825,
+      "recall": 0.8899,
+      "f1": 0.8862,
+      "support": 2153
+    },
+    "1_positive": {
+      "precision": 0.9697,
+      "recall": 0.9675,
+      "f1": 0.9686,
+      "support": 7847
+    }
+  },
+  "macro_avg": {
+    "precision": 0.9261,
+    "recall": 0.9287,
+    "f1": 0.9274
+  },
+  "weighted_avg": {
+    "precision": 0.951,
+    "recall": 0.9508,
+    "f1": 0.9509
+  },
+  "confusion_matrix": {
+    "labels": [
+      0,
+      1
+    ],
+    "rows": "true",
+    "cols": "predicted",
+    "counts": [
+      [
+        1916,
+        237
+      ],
+      [
+        255,
+        7592
+      ]
+    ],
+    "normalized_by_true": [
+      [
+        0.8899,
+        0.1101
+      ],
+      [
+        0.0325,
+        0.9675
+      ]
+    ]
+  },
+  "n_test": 10000,
+  "classification_report": "              precision    recall  f1-score   support\n\nnegative (0)     0.8825    0.8899    0.8862      2153\npositive (1)     0.9697    0.9675    0.9686      7847\n\n    accuracy                         0.9508     10000\n   macro avg     0.9261    0.9287    0.9274     10000\nweighted avg     0.9510    0.9508    0.9509     10000\n"
+}

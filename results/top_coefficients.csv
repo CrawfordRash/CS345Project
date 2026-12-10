@@ -1,0 +1,41 @@
+direction,rank,feature,coefficient,n_words
+positive,1,great,6.5237,1
+positive,2,love,4.4544,1
+positive,3,perfect,3.6438,1
+positive,4,good,3.4399,1
+positive,5,works,3.2437,1
+positive,6,nice,3.1643,1
+positive,7,best,3.1224,1
+positive,8,amazing,3.0156,1
+positive,9,five stars,2.9595,2
+positive,10,not bad,2.9105,2
+positive,11,easy,2.7245,1
+positive,12,excellent,2.6045,1
+positive,13,four stars,2.515,2
+positive,14,five,2.5128,1
+positive,15,helps,2.354,1
+positive,16,not too,2.2958,2
+positive,17,awesome,2.2532,1
+positive,18,they work,2.1324,2
+positive,19,well,2.0968,1
+positive,20,my,1.9348,1
+negative,1,not,-6.5533,1
+negative,2,two stars,-4.5936,2
+negative,3,disappointed,-3.7179,1
+negative,4,doesn,-3.5295,1
+negative,5,horrible,-3.1281,1
+negative,6,one star,-3.1039,2
+negative,7,not worth,-3.0631,2
+negative,8,terrible,-2.8828,1
+negative,9,didn,-2.7208,1
+negative,10,return,-2.6732,1
+negative,11,broke,-2.6499,1
+negative,12,poor,-2.6371,1
+negative,13,useless,-2.6201,1
+negative,14,not good,-2.6038,2
+negative,15,returned,-2.5105,1
+negative,16,doesn work,-2.4641,2
+negative,17,returning,-2.4267,1
+negative,18,disappointing,-2.3902,1
+negative,19,purchase easy,-2.3242,2
+negative,20,uncomfortable,-2.3101,1

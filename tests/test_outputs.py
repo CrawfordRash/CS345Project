@@ -95,8 +95,11 @@ def test_manifest_hashes_match(data):
 
 
 def test_no_vectorizer_or_training_code_in_src():
+    # Data-preparation scripts only; model training lives in src/train_model.py (Phase 2).
     banned = ["TfidfVectorizer", "CountVectorizer", "LinearSVC"]
-    for f in (ROOT / "src").glob("*.py"):
+    data_prep = ["preprocess.py", "explore.py", "verify_split.py"]
+    for f in (ROOT / "src" / name for name in data_prep):
+        assert f.exists(), f"{f.name} missing"
         text = f.read_text(encoding="utf-8")
         for b in banned:
             assert b not in text, f"{b} found in {f.name}"

@@ -1,0 +1,36 @@
+{
+  "best_params": {
+    "svc__C": 1,
+    "svc__class_weight": "balanced",
+    "tfidf__min_df": 1,
+    "tfidf__ngram_range": [
+      1,
+      2
+    ],
+    "tfidf__sublinear_tf": true
+  },
+  "best_cv_macro_f1": 0.9291,
+  "best_cv_macro_f1_std": 0.0047,
+  "best_cv_train_macro_f1": 0.9983,
+  "baseline": {
+    "params": "TfidfVectorizer() + LinearSVC(random_state=42), all other parameters default",
+    "cv_macro_f1": 0.9041,
+    "cv_macro_f1_std": 0.0045,
+    "fold_scores": [
+      0.9046,
+      0.909,
+      0.8998,
+      0.909,
+      0.8984
+    ]
+  },
+  "improvement_over_baseline": 0.025,
+  "n_configurations": 96,
+  "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "scoring": "f1_macro",
+  "grid_search_runtime_seconds": 231.7,
+  "baseline_runtime_seconds": 5.5,
+  "final_model_vocabulary_size": 427777,
+  "final_model_svc_n_iter": 79,
+  "final_model_svc_max_iter": 1000
+}

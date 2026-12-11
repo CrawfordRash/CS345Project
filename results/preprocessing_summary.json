@@ -24,6 +24,7 @@
     },
     "removed_duplicates_total": 4818,
     "cleaning": {
+      "rating_only_titles_removed": 60447,
       "empty_cleaned_body": 8,
       "empty_cleaned_combined": 0
     },
@@ -101,31 +102,31 @@
   },
   "identical_text_leakage": {
     "test_rows": 10000,
-    "test_rows_with_text_in_train": 312,
-    "test_rows_with_text_in_train_pct": 3.12,
-    "affected_rows_ge_5_words": 27,
+    "test_rows_with_text_in_train": 323,
+    "test_rows_with_text_in_train_pct": 3.23,
+    "affected_rows_ge_5_words": 6,
     "affected_rows_ge_10_words": 1,
-    "affected_rows_with_different_label_match_in_train": 2,
+    "affected_rows_with_different_label_match_in_train": 8,
     "affected_rows_with_any_same_user_match": 1,
-    "affected_rows_with_only_different_user_matches": 311,
+    "affected_rows_with_only_different_user_matches": 322,
     "affected_rows_with_any_same_parent_asin_match": 6,
-    "affected_rows_with_only_different_parent_asin_matches": 306,
+    "affected_rows_with_only_different_parent_asin_matches": 317,
     "match_pairs_same_user": 1,
-    "match_pairs_different_user": 4507,
+    "match_pairs_different_user": 5508,
     "match_pairs_same_parent_asin": 7,
-    "match_pairs_different_parent_asin": 4501,
+    "match_pairs_different_parent_asin": 5502,
     "top10_cross_split_repeated_texts": [
       {
-        "text": "five stars good",
-        "train_count": 67,
-        "test_count": 12,
-        "total": 79
+        "text": "good",
+        "train_count": 80,
+        "test_count": 16,
+        "total": 96
       },
       {
-        "text": "five stars great",
-        "train_count": 58,
+        "text": "great",
+        "train_count": 66,
         "test_count": 12,
-        "total": 70
+        "total": 78
       },
       {
         "text": "good good",
@@ -134,22 +135,28 @@
         "total": 48
       },
       {
-        "text": "five stars great product",
-        "train_count": 33,
+        "text": "great product",
+        "train_count": 35,
         "test_count": 10,
-        "total": 43
+        "total": 45
       },
       {
-        "text": "five stars works great",
-        "train_count": 31,
+        "text": "works great",
+        "train_count": 39,
         "test_count": 6,
+        "total": 45
+      },
+      {
+        "text": "good product",
+        "train_count": 28,
+        "test_count": 9,
         "total": 37
       },
       {
-        "text": "five stars perfect",
-        "train_count": 28,
+        "text": "perfect",
+        "train_count": 29,
         "test_count": 7,
-        "total": 35
+        "total": 36
       },
       {
         "text": "great great",
@@ -158,22 +165,16 @@
         "total": 31
       },
       {
-        "text": "five stars love it",
+        "text": "love it",
         "train_count": 24,
-        "test_count": 6,
+        "test_count": 7,
+        "total": 31
+      },
+      {
+        "text": "ok",
+        "train_count": 26,
+        "test_count": 4,
         "total": 30
-      },
-      {
-        "text": "five stars works great!",
-        "train_count": 20,
-        "test_count": 6,
-        "total": 26
-      },
-      {
-        "text": "five stars excellent",
-        "train_count": 17,
-        "test_count": 8,
-        "total": 25
       }
     ],
     "examples_ge_10_words": [
@@ -191,13 +192,13 @@
         "same_product": false
       }
     ],
-    "eligible_distinct_cleaned_texts_occurring_more_than_once": 3153,
-    "eligible_rows_sharing_cleaned_text_with_another_row": 21945
+    "eligible_distinct_cleaned_texts_occurring_more_than_once": 3174,
+    "eligible_rows_sharing_cleaned_text_with_another_row": 22890
   },
   "output_file_sizes_bytes": {
-    "train.csv": 8670230,
-    "test.csv": 2149009,
+    "train.csv": 8611924,
+    "test.csv": 2134948,
     "split_metadata.csv": 11216318
   },
-  "runtime_seconds": 15.83
+  "runtime_seconds": 79.44
 }

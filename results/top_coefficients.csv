@@ -1,41 +1,41 @@
 direction,rank,feature,coefficient,n_words
-positive,1,great,6.5237,1
-positive,2,love,4.4544,1
-positive,3,perfect,3.6438,1
-positive,4,good,3.4399,1
-positive,5,works,3.2437,1
-positive,6,nice,3.1643,1
-positive,7,best,3.1224,1
-positive,8,amazing,3.0156,1
-positive,9,five stars,2.9595,2
-positive,10,not bad,2.9105,2
-positive,11,easy,2.7245,1
-positive,12,excellent,2.6045,1
-positive,13,four stars,2.515,2
-positive,14,five,2.5128,1
-positive,15,helps,2.354,1
-positive,16,not too,2.2958,2
-positive,17,awesome,2.2532,1
-positive,18,they work,2.1324,2
-positive,19,well,2.0968,1
-positive,20,my,1.9348,1
-negative,1,not,-6.5533,1
-negative,2,two stars,-4.5936,2
-negative,3,disappointed,-3.7179,1
-negative,4,doesn,-3.5295,1
-negative,5,horrible,-3.1281,1
-negative,6,one star,-3.1039,2
-negative,7,not worth,-3.0631,2
-negative,8,terrible,-2.8828,1
-negative,9,didn,-2.7208,1
-negative,10,return,-2.6732,1
-negative,11,broke,-2.6499,1
-negative,12,poor,-2.6371,1
-negative,13,useless,-2.6201,1
-negative,14,not good,-2.6038,2
-negative,15,returned,-2.5105,1
-negative,16,doesn work,-2.4641,2
-negative,17,returning,-2.4267,1
-negative,18,disappointing,-2.3902,1
-negative,19,purchase easy,-2.3242,2
-negative,20,uncomfortable,-2.3101,1
+positive,1,great,6.6142,1
+positive,2,love,4.4807,1
+positive,3,perfect,3.6383,1
+positive,4,good,3.3927,1
+positive,5,not bad,3.372,2
+positive,6,best,3.2821,1
+positive,7,works,3.2074,1
+positive,8,nice,3.1171,1
+positive,9,amazing,3.0554,1
+positive,10,excellent,2.7562,1
+positive,11,easy,2.6516,1
+positive,12,not too,2.5714,2
+positive,13,helps,2.3899,1
+positive,14,awesome,2.3054,1
+positive,15,well,2.1069,1
+positive,16,they work,2.016,2
+positive,17,my,2.0048,1
+positive,18,beautiful,1.8953,1
+positive,19,perfectly,1.8771,1
+positive,20,the only,1.8695,2
+negative,1,not,-6.5396,1
+negative,2,doesn,-3.794,1
+negative,3,disappointed,-3.7271,1
+negative,4,horrible,-3.1863,1
+negative,5,terrible,-2.9955,1
+negative,6,poor,-2.9076,1
+negative,7,not worth,-2.8716,2
+negative,8,didn,-2.8486,1
+negative,9,useless,-2.7628,1
+negative,10,return,-2.7535,1
+negative,11,broke,-2.7232,1
+negative,12,returned,-2.6491,1
+negative,13,doesn work,-2.6081,2
+negative,14,returning,-2.4803,1
+negative,15,not good,-2.4285,2
+negative,16,uncomfortable,-2.4234,1
+negative,17,barely,-2.3412,1
+negative,18,disappointing,-2.3277,1
+negative,19,worst,-2.2877,1
+negative,20,cheap,-2.2779,1

@@ -43,7 +43,8 @@ curl -L --fail -o data/raw/Health_and_Personal_Care.jsonl.gz https://mcauleylab.
 python src/explore.py       # -> results/exploration_summary.{json,md}
 python src/preprocess.py    # -> data/processed/*.csv, results/preprocessing_summary.json, results/split_manifest.json
 python src/verify_split.py  # compares SHA256 of raw + processed files with the manifest
-pytest -v                   # unit tests + checks on the generated files
+python src/train_model.py   # TF-IDF + LinearSVC grid search (about 4 min), single test evaluation
+pytest -v                   # unit tests + checks on the generated files and model outputs
 ```
 
 ## Outputs and schemas
@@ -58,6 +59,12 @@ pytest -v                   # unit tests + checks on the generated files
 
 `text` = cleaned (title + " " + review text): HTML entities unescaped, tags and URLs removed,
 lowercased, whitespace collapsed. Stopwords, punctuation, numbers and negations are kept.
+
+Titles that consist only of a star rating (Amazon's auto-generated "Five Stars" / "One Star", or a
+typed "5 stars!") are left out of `text`, because they state the rating, which would leak the label
+into the predictor. The review body is kept, and the original title stays in `split_metadata.csv`.
+This affects 60,447 eligible reviews (6,742 of the 50,000 sampled). It changes only the text, not
+which reviews are sampled or how they are split.
 
 Labels: `0` = negative (rating 1-2), `1` = positive (rating 4-5). Rating 3 (neutral) is excluded.
 

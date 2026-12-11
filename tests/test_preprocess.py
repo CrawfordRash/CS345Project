@@ -80,6 +80,25 @@ def test_negations_preserved():
         assert w in out.split() or w in out
 
 
+@pytest.mark.parametrize("title", [
+    "Five Stars", "One Star", "four stars", "5 stars", "5 Stars!", "Zero stars",
+    "No stars", "4.5 stars", " Two Stars. "])
+def test_rating_only_title_removed_from_text(title):
+    df = P.add_label(make_df([{"title": title, "text": "Works fine"}]))
+    out, stats = P.combine_and_clean(df)
+    assert out["clean_text"].iloc[0] == "works fine"
+    assert out["title_raw"].iloc[0] == title  # original kept for error analysis
+    assert stats["rating_only_titles_removed"] == 1
+
+
+@pytest.mark.parametrize("title", ["5 star product", "Not five stars", "Stars aligned", "Great"])
+def test_other_titles_kept(title):
+    df = P.add_label(make_df([{"title": title, "text": "Works fine"}]))
+    out, stats = P.combine_and_clean(df)
+    assert out["clean_text"].iloc[0] == f"{title.lower()} works fine"
+    assert stats["rating_only_titles_removed"] == 0
+
+
 def test_url_only_body_dropped_even_with_title():
     df = P.add_label(make_df([
         {"title": "Great", "text": "https://example.com"},

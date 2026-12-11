@@ -42,6 +42,19 @@ _TAG_RE = re.compile(r"<[^>]+>")
 _URL_RE = re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE)
 _WS_RE = re.compile(r"\s+")
 
+# Titles that consist ONLY of a star rating, e.g. Amazon's auto-generated "Five Stars" / "One Star"
+# (filled in when the reviewer wrote no title) or a user-typed "5 stars!". Such a title is the
+# rating itself written as text, so keeping it would leak the label into the predictor. These
+# titles are treated as missing; the review body is kept. Titles with any other words
+# (e.g. "5 star product") are left unchanged.
+_RATING_ONLY_TITLE_RE = re.compile(
+    r"\s*(zero|no|one|two|three|four|five|[0-5](\.5)?)\s*stars?\s*[!.]*\s*", re.IGNORECASE)
+
+
+def is_rating_only_title(title):
+    """True if the title is nothing but a star rating (see _RATING_ONLY_TITLE_RE)."""
+    return isinstance(title, str) and _RATING_ONLY_TITLE_RE.fullmatch(title) is not None
+
 
 # ----------------------------------------------------------------- helpers
 def pct(n, d):
@@ -150,15 +163,19 @@ def combine_and_clean(df):
     """Build `combined` (title + ' ' + text), clean it, drop empty-body rows.
 
     Returns (df, stats). A review whose cleaned BODY is empty is treated as
-    having missing text, even if its title is non-empty.
+    having missing text, even if its title is non-empty. Rating-only titles
+    ("Five Stars") are dropped from the combined text but kept in `title_raw`.
     """
     df = df.copy()
     titles = df["title"].map(lambda t: t if isinstance(t, str) else "")
+    rating_only = titles.map(is_rating_only_title)
+    model_titles = titles.where(~rating_only, "")
     body = df["text"].map(clean_text)
-    combined = (titles + " " + df["text"]).map(clean_text)
-    stats = {"empty_cleaned_body": int((body == "").sum()),
+    combined = (model_titles + " " + df["text"]).map(clean_text)
+    stats = {"rating_only_titles_removed": int(rating_only[body != ""].sum()),
+             "empty_cleaned_body": int((body == "").sum()),
              "empty_cleaned_combined": int((combined == "").sum())}
-    df["title_raw"] = titles
+    df["title_raw"] = titles  # original title, for error analysis only
     df["clean_text"] = combined
     df = df[body != ""].copy()
     return df, stats
@@ -203,6 +220,7 @@ def prepare(raw, sample_size=SAMPLE_SIZE, seed=RANDOM_SEED, log=print):
     df, cstats = combine_and_clean(df)
     steps["cleaning"] = cstats
     steps["removed_empty_cleaned_body"] = n - len(df)
+    log(f"rating-only titles dropped from text: {cstats['rating_only_titles_removed']:,}")
     log(f"removed empty cleaned body: {n - len(df):,} "
         f"(empty cleaned combined: {cstats['empty_cleaned_combined']:,})")
 
@@ -340,7 +358,8 @@ def main():
             "methodology": (
                 "Drop rating 3, blank text, exact duplicate reviews (conflicting-label "
                 "groups removed entirely, same-label groups keep lowest source_row), and "
-                "rows with empty cleaned body. Eligible rows sorted by source_row; "
+                "rows with empty cleaned body. Titles consisting only of a star rating "
+                "('Five Stars', '5 stars!') are excluded from the text. Eligible rows sorted by source_row; "
                 "stratified (by label) sample of 50,000 via train_test_split(train_size="
                 "50000, random_state=42); stratified 80/20 train/test split of the sample "
                 "(random_state=42). No class balancing."),

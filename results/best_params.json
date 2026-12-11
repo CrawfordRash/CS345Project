@@ -7,30 +7,30 @@
       1,
       2
     ],
-    "tfidf__sublinear_tf": true
+    "tfidf__sublinear_tf": false
   },
-  "best_cv_macro_f1": 0.9291,
-  "best_cv_macro_f1_std": 0.0047,
-  "best_cv_train_macro_f1": 0.9983,
+  "best_cv_macro_f1": 0.9214,
+  "best_cv_macro_f1_std": 0.0036,
+  "best_cv_train_macro_f1": 0.9974,
   "baseline": {
     "params": "TfidfVectorizer() + LinearSVC(random_state=42), all other parameters default",
-    "cv_macro_f1": 0.9041,
-    "cv_macro_f1_std": 0.0045,
+    "cv_macro_f1": 0.8956,
+    "cv_macro_f1_std": 0.0041,
     "fold_scores": [
-      0.9046,
-      0.909,
-      0.8998,
-      0.909,
-      0.8984
+      0.8941,
+      0.9021,
+      0.8927,
+      0.8983,
+      0.8907
     ]
   },
-  "improvement_over_baseline": 0.025,
+  "improvement_over_baseline": 0.0259,
   "n_configurations": 96,
   "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
   "scoring": "f1_macro",
-  "grid_search_runtime_seconds": 231.7,
-  "baseline_runtime_seconds": 5.5,
-  "final_model_vocabulary_size": 427777,
-  "final_model_svc_n_iter": 79,
+  "grid_search_runtime_seconds": 363.9,
+  "baseline_runtime_seconds": 6.6,
+  "final_model_vocabulary_size": 427106,
+  "final_model_svc_n_iter": 82,
   "final_model_svc_max_iter": 1000
 }

@@ -1,7 +1,7 @@
 {
   "code": {
     "note": "Hash is of the file bytes; git line-ending conversion can change it.",
-    "src/preprocess.py_sha256": "073cd262959e706328d100675ea5c99892a1391ed54774fffeadacc4c9579943"
+    "src/preprocess.py_sha256": "52e685c4e04435590295385a6622918a37cb347a2c5841e8a0f2bb1d45e8e18e"
   },
   "dataset": {
     "filename": "Health_and_Personal_Care.jsonl.gz",
@@ -11,11 +11,11 @@
   },
   "output_sha256": {
     "split_metadata.csv": "3db5a1a2b6222e0f7b441baa7d4070cb8efdb8ce6d8f29d3dc66d19dbe2cf8db",
-    "test.csv": "92f6536109e4466fa09393f6d5b3ed3ce40947ea8e4884aa13e0a04b4887b234",
-    "train.csv": "44592aac19b536b9e3dbad32a1f54b223363b608a4afd50dbcab7245ae4620a9"
+    "test.csv": "5f1d3add579be1dcbe2964ef22cf7419eb4d9ed8319c9ad53381c875bf3e1ea5",
+    "train.csv": "46c654ce60a8f98be4f03a6f5082456a01f134c4de19b87ebe3558cf68191994"
   },
   "sampling": {
-    "methodology": "Drop rating 3, blank text, exact duplicate reviews (conflicting-label groups removed entirely, same-label groups keep lowest source_row), and rows with empty cleaned body. Eligible rows sorted by source_row; stratified (by label) sample of 50,000 via train_test_split(train_size=50000, random_state=42); stratified 80/20 train/test split of the sample (random_state=42). No class balancing.",
+    "methodology": "Drop rating 3, blank text, exact duplicate reviews (conflicting-label groups removed entirely, same-label groups keep lowest source_row), and rows with empty cleaned body. Titles consisting only of a star rating ('Five Stars', '5 stars!') are excluded from the text. Eligible rows sorted by source_row; stratified (by label) sample of 50,000 via train_test_split(train_size=50000, random_state=42); stratified 80/20 train/test split of the sample (random_state=42). No class balancing.",
     "random_seed": 42
   },
   "sizes": {

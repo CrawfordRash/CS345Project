@@ -1,0 +1,160 @@
+{
+  "totals": {
+    "n_test": 10000,
+    "n_errors": 523,
+    "n_FP": 243,
+    "n_FN": 280,
+    "error_rate": 0.0523,
+    "confusion_matrix": [
+      [
+        1910,
+        243
+      ],
+      [
+        280,
+        7567
+      ]
+    ]
+  },
+  "by_rating": {
+    "1": {
+      "n_reviews": 1495,
+      "n_errors": 102,
+      "error_rate": 0.0682
+    },
+    "2": {
+      "n_reviews": 658,
+      "n_errors": 141,
+      "error_rate": 0.2143
+    },
+    "4": {
+      "n_reviews": 1312,
+      "n_errors": 154,
+      "error_rate": 0.1174
+    },
+    "5": {
+      "n_reviews": 6535,
+      "n_errors": 126,
+      "error_rate": 0.0193
+    }
+  },
+  "by_length_bin": {
+    "1-5": {
+      "n_reviews": 1165,
+      "n_errors": 27,
+      "error_rate": 0.0232
+    },
+    "6-20": {
+      "n_reviews": 3329,
+      "n_errors": 144,
+      "error_rate": 0.0433
+    },
+    "21-50": {
+      "n_reviews": 3219,
+      "n_errors": 175,
+      "error_rate": 0.0544
+    },
+    "51-100": {
+      "n_reviews": 1558,
+      "n_errors": 113,
+      "error_rate": 0.0725
+    },
+    "101+": {
+      "n_reviews": 729,
+      "n_errors": 64,
+      "error_rate": 0.0878
+    }
+  },
+  "confidence_counts": {
+    "FP": {
+      "high": 11,
+      "medium": 50,
+      "low": 182
+    },
+    "FN": {
+      "high": 19,
+      "medium": 46,
+      "low": 215
+    }
+  },
+  "flags": {
+    "has_negation": {
+      "has_negation=True": {
+        "n_reviews": 4074,
+        "n_errors": 337,
+        "error_rate": 0.0827
+      },
+      "has_negation=False": {
+        "n_reviews": 5926,
+        "n_errors": 186,
+        "error_rate": 0.0314
+      }
+    },
+    "has_contrast": {
+      "has_contrast=True": {
+        "n_reviews": 2454,
+        "n_errors": 250,
+        "error_rate": 0.1019
+      },
+      "has_contrast=False": {
+        "n_reviews": 7546,
+        "n_errors": 273,
+        "error_rate": 0.0362
+      }
+    },
+    "title_was_rating_only": {
+      "title_was_rating_only=True": {
+        "n_reviews": 1309,
+        "n_errors": 47,
+        "error_rate": 0.0359
+      },
+      "title_was_rating_only=False": {
+        "n_reviews": 8691,
+        "n_errors": 476,
+        "error_rate": 0.0548
+      }
+    },
+    "mentions_return_refund": {
+      "mentions_return_refund=True": {
+        "n_reviews": 262,
+        "n_errors": 12,
+        "error_rate": 0.0458
+      },
+      "mentions_return_refund=False": {
+        "n_reviews": 9738,
+        "n_errors": 511,
+        "error_rate": 0.0525
+      }
+    },
+    "has_question_mark": {
+      "has_question_mark=True": {
+        "n_reviews": 200,
+        "n_errors": 33,
+        "error_rate": 0.165
+      },
+      "has_question_mark=False": {
+        "n_reviews": 9800,
+        "n_errors": 490,
+        "error_rate": 0.05
+      }
+    }
+  },
+  "median_n_words": {
+    "errors": 31.0,
+    "correct": 23.0
+  },
+  "near_boundary_share": {
+    "FP": {
+      "boundary_rating": 2,
+      "n": 243,
+      "n_boundary_rating": 141,
+      "share": 0.5802
+    },
+    "FN": {
+      "boundary_rating": 4,
+      "n": 280,
+      "n_boundary_rating": 154,
+      "share": 0.55
+    }
+  }
+}

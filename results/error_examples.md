@@ -40,6 +40,46 @@ Test set: 10000 reviews, 523 errors (243 FP, 280 FN), error rate 0.0523.
 
 Median words: errors 31.0, correct 23.0.
 
+## Within-label comparisons (removes the class-mix effect)
+
+Negative reviews are misclassified more often than positive ones overall, so each comparison below is repeated within each true label.
+
+### negative (label 0): 2153 reviews, error rate 0.1129
+
+| flag | n True | rate True | n False | rate False |
+|---|---|---|---|---|
+| has_negation | 1650 | 0.0770 | 503 | 0.2306 |
+| has_contrast | 661 | 0.1740 | 1492 | 0.0858 |
+| title_was_rating_only | 202 | 0.1040 | 1951 | 0.1138 |
+| mentions_return_refund | 221 | 0.0000 | 1932 | 0.1258 |
+| has_question_mark | 86 | 0.2093 | 2067 | 0.1089 |
+
+| length_bin | reviews | errors | error_rate |
+|---|---|---|---|
+| 1-5 | 122 | 10 | 0.0820 |
+| 6-20 | 702 | 61 | 0.0869 |
+| 21-50 | 780 | 79 | 0.1013 |
+| 51-100 | 406 | 59 | 0.1453 |
+| 101+ | 143 | 34 | 0.2378 |
+
+### positive (label 1): 7847 reviews, error rate 0.0357
+
+| flag | n True | rate True | n False | rate False |
+|---|---|---|---|---|
+| has_negation | 2424 | 0.0866 | 5423 | 0.0129 |
+| has_contrast | 1793 | 0.0753 | 6054 | 0.0240 |
+| title_was_rating_only | 1107 | 0.0235 | 6740 | 0.0377 |
+| mentions_return_refund | 41 | 0.2927 | 7806 | 0.0343 |
+| has_question_mark | 114 | 0.1316 | 7733 | 0.0343 |
+
+| length_bin | reviews | errors | error_rate |
+|---|---|---|---|
+| 1-5 | 1043 | 17 | 0.0163 |
+| 6-20 | 2627 | 83 | 0.0316 |
+| 21-50 | 2439 | 96 | 0.0394 |
+| 51-100 | 1152 | 54 | 0.0469 |
+| 101+ | 586 | 30 | 0.0512 |
+
 - FP: 141/243 are 2-star (share 0.5802).
 - FN: 154/280 are 4-star (share 0.5500).
 

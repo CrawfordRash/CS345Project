@@ -26,10 +26,18 @@ PRED_PATH = RESULTS / "test_predictions.csv"
 TEST_PATH = ROOT / "data" / "processed" / "test.csv"
 META_PATH = ROOT / "data" / "processed" / "split_metadata.csv"
 
+METRICS_PATH = RESULTS / "test_metrics.json"
+
 CSV_KW = dict(index=False, encoding="utf-8", lineterminator="\n")
 
-# Confusion matrix of the final model (rows = true, cols = predicted); totals must match it.
-EXPECTED_CM = [[1910, 243], [280, 7567]]
+
+def expected_confusion_matrix():
+    """Confusion matrix saved by train_model.py (rows = true, cols = predicted).
+
+    Read from results/test_metrics.json, so the analysis re-runs after any retrain.
+    """
+    metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+    return metrics["confusion_matrix"]["counts"]
 
 NEGATION_WORDS = {"not", "no", "never", "don't", "doesn't", "didn't", "isn't", "wasn't", "won't",
                   "can't", "cannot", "couldn't", "wouldn't", "nothing", "nor"}
@@ -134,13 +142,27 @@ def group_stats(df, col, order):
     return out
 
 
-def build_summary(df):
+def flag_stats(df):
+    """Error rate when each flag is True vs False."""
+    out = {}
+    for flag in FLAGS:
+        entry = {}
+        for val in (True, False):
+            sub = df[df[flag] == val]
+            n_err = int((~sub["correct"]).sum())
+            entry[f"{flag}={val}"] = {"n_reviews": int(len(sub)), "n_errors": n_err,
+                                      "error_rate": rate(n_err, len(sub))}
+        out[flag] = entry
+    return out
+
+
+def build_summary(df, expected_cm):
     errs = df[~df["correct"]]
     n_fp = int((df["error_type"] == "FP").sum())
     n_fn = int((df["error_type"] == "FN").sum())
     cm = [[int(((df.label == a) & (df.predicted_label == b)).sum()) for b in (0, 1)] for a in (0, 1)]
-    assert cm == EXPECTED_CM, f"confusion matrix {cm} != {EXPECTED_CM}"
-    assert len(errs) == n_fp + n_fn == 523 and n_fp == 243 and n_fn == 280
+    assert cm == expected_cm, f"confusion matrix {cm} != test_metrics.json {expected_cm}"
+    assert n_fp == cm[0][1] and n_fn == cm[1][0]
 
     summary = {
         "totals": {"n_test": int(len(df)), "n_errors": int(len(errs)), "n_FP": n_fp, "n_FN": n_fn,
@@ -150,19 +172,21 @@ def build_summary(df):
         "confidence_counts": {
             et: {c: int(((errs.error_type == et) & (errs.confidence == c)).sum())
                  for c in ("high", "medium", "low")} for et in ("FP", "FN")},
-        "flags": {},
+        "flags": flag_stats(df),
+        # Same comparisons within each true label. Negative reviews are misclassified far more
+        # often than positive ones, so an overall flag effect can partly be a class-mix effect;
+        # comparing within a label removes that.
+        "within_label": {
+            name: {"n_reviews": int((df.label == lab).sum()),
+                   "error_rate": rate(int((~df[df.label == lab]["correct"]).sum()),
+                                      int((df.label == lab).sum())),
+                   "flags": flag_stats(df[df.label == lab]),
+                   "by_length_bin": group_stats(df[df.label == lab], "length_bin", LENGTH_BINS)}
+            for lab, name in ((0, "negative (label 0)"), (1, "positive (label 1)"))},
         "median_n_words": {"errors": float(errs["n_words"].median()),
                            "correct": float(df[df["correct"]]["n_words"].median())},
         "near_boundary_share": {},
     }
-    for flag in FLAGS:
-        entry = {}
-        for val in (True, False):
-            sub = df[df[flag] == val]
-            n_err = int((~sub["correct"]).sum())
-            entry[f"{flag}={val}"] = {"n_reviews": int(len(sub)), "n_errors": n_err,
-                                      "error_rate": rate(n_err, len(sub))}
-        summary["flags"][flag] = entry
     # 2-star (for FP) and 4-star (for FN) are the ratings nearest the excluded 3-star boundary.
     for et, star in (("FP", 2), ("FN", 4)):
         sub = errs[errs.error_type == et]
@@ -231,6 +255,20 @@ def write_examples_md(df, summary, path):
                      "rate False"], rows), "",
            f"Median words: errors {summary['median_n_words']['errors']}, "
            f"correct {summary['median_n_words']['correct']}.", ""]
+    md += ["## Within-label comparisons (removes the class-mix effect)", "",
+           "Negative reviews are misclassified more often than positive ones overall, so each "
+           "comparison below is repeated within each true label.", ""]
+    for name, lab in summary["within_label"].items():
+        md += [f"### {name}: {lab['n_reviews']} reviews, error rate {lab['error_rate']:.4f}", ""]
+        rows = []
+        for flag, e in lab["flags"].items():
+            a, b = e[f"{flag}=True"], e[f"{flag}=False"]
+            rows.append([flag, a["n_reviews"], f"{a['error_rate']:.4f}",
+                         b["n_reviews"], f"{b['error_rate']:.4f}"])
+        md += [md_table(["flag", "n True", "rate True", "n False", "rate False"], rows), "",
+               md_table(["length_bin", "reviews", "errors", "error_rate"],
+                        [[k, v["n_reviews"], v["n_errors"], f"{v['error_rate']:.4f}"]
+                         for k, v in lab["by_length_bin"].items()]), ""]
     for et, b in summary["near_boundary_share"].items():
         md.append(f"- {et}: {b['n_boundary_rating']}/{b['n']} are {b['boundary_rating']}-star "
                   f"(share {b['share']:.4f}).")
@@ -272,7 +310,7 @@ def bar_plot(stats, xlabel, title, path):
 # ------------------------------------------------------------------ main
 def main():
     df = add_derived(load_joined())
-    summary = build_summary(df)
+    summary = build_summary(df, expected_confusion_matrix())
 
     (RESULTS / "error_analysis_summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -299,6 +337,13 @@ def main():
         a, b = e[f"{flag}=True"], e[f"{flag}=False"]
         print(f"  {flag}: True n={a['n_reviews']} err={a['n_errors']} rate={a['error_rate']:.4f} | "
               f"False n={b['n_reviews']} err={b['n_errors']} rate={b['error_rate']:.4f}")
+    for name, lab in summary["within_label"].items():
+        print(f"\nWithin {name} (error rate {lab['error_rate']:.4f}):")
+        for flag, e in lab["flags"].items():
+            a, b = e[f"{flag}=True"], e[f"{flag}=False"]
+            print(f"  {flag}: True n={a['n_reviews']} rate={a['error_rate']:.4f} | "
+                  f"False n={b['n_reviews']} rate={b['error_rate']:.4f}")
+        print("  length:", {k: v["error_rate"] for k, v in lab["by_length_bin"].items()})
     print("\nMedian n_words:", summary["median_n_words"])
     print("Near-boundary share:", json.dumps(summary["near_boundary_share"]))
 

@@ -45,45 +45,64 @@ def test_contrast_whole_words():
     assert not EA.has_any_word("peanut butter flavor", EA.CONTRAST_WORDS)
 
 
-# ------------------------------------------------------------ checks on the real outputs
+# ------------------------------------------------------------ checks on the committed outputs
+# These use only committed files (results/*.csv, *.json), so they run on a fresh clone.
+# Expected counts come from results/test_metrics.json, so they stay valid after a retrain.
 @pytest.fixture(scope="module")
 def outputs():
-    if not (MIS.exists() and SUMMARY.exists() and TEST.exists()):
-        pytest.skip("error-analysis outputs missing; run python src/error_analysis.py")
+    missing = [p.name for p in (MIS, SUMMARY, EA.METRICS_PATH) if not p.exists()]
+    if missing:
+        pytest.skip(f"missing {missing}; run python src/train_model.py and src/error_analysis.py")
     mis = pd.read_csv(MIS, keep_default_na=False)
     summary = json.loads(SUMMARY.read_text(encoding="utf-8"))
-    test = pd.read_csv(TEST, keep_default_na=False)
-    return mis, summary, test
+    cm = EA.expected_confusion_matrix()
+    return mis, summary, cm
 
 
 def test_misclassified_counts(outputs):
-    mis, _, _ = outputs
-    assert len(mis) == 523
-    assert (mis["error_type"] == "FP").sum() == 243
-    assert (mis["error_type"] == "FN").sum() == 280
+    mis, _, cm = outputs
+    assert len(mis) == cm[0][1] + cm[1][0]
+    assert (mis["error_type"] == "FP").sum() == cm[0][1]
+    assert (mis["error_type"] == "FN").sum() == cm[1][0]
 
 
 def test_every_row_is_actually_wrong(outputs):
     mis, _, _ = outputs
     assert (mis["label"] != mis["predicted_label"]).all()
     assert ((mis["error_type"] == "FP") == (mis["label"] == 0)).all()
-
-
-def test_source_rows_subset_of_test(outputs):
-    mis, _, test = outputs
-    assert set(mis["source_row"]) <= set(test["source_row"])
     assert mis["source_row"].is_unique
 
 
 def test_summary_totals_match_confusion_matrix(outputs):
-    _, summary, _ = outputs
+    _, summary, cm = outputs
     t = summary["totals"]
-    assert t["confusion_matrix"] == EA.EXPECTED_CM
-    assert (t["n_test"], t["n_errors"], t["n_FP"], t["n_FN"]) == (10000, 523, 243, 280)
+    assert t["confusion_matrix"] == cm
+    assert t["n_test"] == sum(map(sum, cm))
+    assert (t["n_FP"], t["n_FN"]) == (cm[0][1], cm[1][0])
+    assert t["n_errors"] == cm[0][1] + cm[1][0]
 
 
 def test_rating_groups_cover_test_set(outputs):
-    _, summary, _ = outputs
+    _, summary, cm = outputs
     by = summary["by_rating"]
-    assert sum(v["n_reviews"] for v in by.values()) == 10000
-    assert sum(v["n_errors"] for v in by.values()) == 523
+    assert sum(v["n_reviews"] for v in by.values()) == sum(map(sum, cm))
+    assert sum(v["n_errors"] for v in by.values()) == cm[0][1] + cm[1][0]
+
+
+def test_within_label_stats_add_up(outputs):
+    _, summary, cm = outputs
+    wl = summary["within_label"]
+    assert wl["negative (label 0)"]["n_reviews"] == sum(cm[0])
+    assert wl["positive (label 1)"]["n_reviews"] == sum(cm[1])
+    for lab in wl.values():
+        for e in lab["flags"].values():
+            assert sum(v["n_reviews"] for v in e.values()) == lab["n_reviews"]
+
+
+def test_source_rows_subset_of_test(outputs):
+    # Needs data/processed/test.csv, which is gitignored: run preprocess.py first.
+    if not TEST.exists():
+        pytest.skip("data/processed/test.csv not found; run python src/preprocess.py")
+    mis, _, _ = outputs
+    test = pd.read_csv(TEST, keep_default_na=False)
+    assert set(mis["source_row"]) <= set(test["source_row"])

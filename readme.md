@@ -44,6 +44,7 @@ python src/explore.py       # -> results/exploration_summary.{json,md}
 python src/preprocess.py    # -> data/processed/*.csv, results/preprocessing_summary.json, results/split_manifest.json
 python src/verify_split.py  # compares SHA256 of raw + processed files with the manifest
 python src/train_model.py   # TF-IDF + LinearSVC grid search (about 4 min), single test evaluation
+python src/error_analysis.py  # misclassified-review analysis -> results/error_*.{json,md,png}, misclassified_reviews.csv
 pytest -v                   # unit tests + checks on the generated files and model outputs
 ```
 

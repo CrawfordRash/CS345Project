@@ -53,5 +53,6 @@
     ]
   },
   "n_test": 10000,
-  "classification_report": "              precision    recall  f1-score   support\n\nnegative (0)     0.8721    0.8871    0.8796      2153\npositive (1)     0.9689    0.9643    0.9666      7847\n\n    accuracy                         0.9477     10000\n   macro avg     0.9205    0.9257    0.9231     10000\nweighted avg     0.9481    0.9477    0.9479     10000\n"
+  "classification_report": "              precision    recall  f1-score   support\n\nnegative (0)     0.8721    0.8871    0.8796      2153\npositive (1)     0.9689    0.9643    0.9666      7847\n\n    accuracy                         0.9477     10000\n   macro avg     0.9205    0.9257    0.9231     10000\nweighted avg     0.9481    0.9477    0.9479     10000\n",
+  "model": "Tuned vectorizer + LinearSVC (GridSearchCV best, refit on train.csv)"
 }

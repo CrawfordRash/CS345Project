@@ -1,0 +1,12 @@
+{
+  "text": "Tuning will improve test macro F1 by about 2-3 points over the untuned LinearSVC.",
+  "source": "results/hypothesis.md",
+  "min_gain_points": 2.0,
+  "max_gain_points": 3.0,
+  "untuned_test_macro_f1": 0.8947,
+  "tuned_test_macro_f1": 0.9231,
+  "cv_gain_points": 2.59,
+  "observed_gain_points": 2.84,
+  "held": true,
+  "verdict": "Held: tuning improved test macro F1 by 2.84 points (predicted 2-3)."
+}

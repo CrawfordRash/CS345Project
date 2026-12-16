@@ -1,0 +1,5 @@
+model,cv_macro_f1_mean,cv_macro_f1_std,test_accuracy,test_macro_f1,test_negative_f1
+majority_class,0.4397,0.0,0.7847,0.4397,0.0
+logistic_regression,0.8853,0.0043,0.927,0.8851,0.8157
+untuned_linear_svc,0.8956,0.0041,0.9305,0.8947,0.8333
+tuned_linear_svc,0.9214,0.0036,0.9477,0.9231,0.8796

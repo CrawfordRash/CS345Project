@@ -2,12 +2,15 @@
   "best_params": {
     "svc__C": 1,
     "svc__class_weight": "balanced",
-    "tfidf__min_df": 1,
-    "tfidf__ngram_range": [
+    "vect": "TfidfVectorizer",
+    "vect__max_df": 1.0,
+    "vect__min_df": 1,
+    "vect__ngram_range": [
       1,
       2
     ],
-    "tfidf__sublinear_tf": false
+    "vect__stop_words": null,
+    "vect__sublinear_tf": false
   },
   "best_cv_macro_f1": 0.9214,
   "best_cv_macro_f1_std": 0.0036,
@@ -25,11 +28,89 @@
     ]
   },
   "improvement_over_baseline": 0.0259,
-  "n_configurations": 96,
+  "n_configurations": 288,
+  "param_grid": [
+    {
+      "vect": [
+        "TfidfVectorizer"
+      ],
+      "vect__sublinear_tf": [
+        true,
+        false
+      ],
+      "vect__ngram_range": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "vect__min_df": [
+        1,
+        2
+      ],
+      "vect__max_df": [
+        1.0,
+        0.9
+      ],
+      "vect__stop_words": [
+        null,
+        "english"
+      ],
+      "svc__C": [
+        0.1,
+        1,
+        10
+      ],
+      "svc__class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    {
+      "vect": [
+        "CountVectorizer"
+      ],
+      "vect__ngram_range": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "vect__min_df": [
+        1,
+        2
+      ],
+      "vect__max_df": [
+        1.0,
+        0.9
+      ],
+      "vect__stop_words": [
+        null,
+        "english"
+      ],
+      "svc__C": [
+        0.1,
+        1,
+        10
+      ],
+      "svc__class_weight": [
+        null,
+        "balanced"
+      ]
+    }
+  ],
   "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
   "scoring": "f1_macro",
-  "grid_search_runtime_seconds": 363.9,
-  "baseline_runtime_seconds": 6.6,
+  "grid_search_runtime_seconds": 2021.9,
+  "baselines_runtime_seconds": 10.1,
   "final_model_vocabulary_size": 427106,
   "final_model_svc_n_iter": 82,
   "final_model_svc_max_iter": 1000
